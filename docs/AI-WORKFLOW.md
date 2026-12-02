@@ -75,7 +75,8 @@ The implementer opens the PR and writes the handoff in its description, followin
 - It stops at a clean point and writes the handoff. It makes a WIP commit on the branch only if it has commit
   authorization for it; otherwise the changes stay in the working folder and the handoff says so.
 - Codex then takes the implementer role (the exception stated in `AGENTS.md`) and carries on from the handoff,
-  `git diff origin/main...HEAD` (what the branch already committed) and `git diff` (what it did not).
+  `git diff origin/main...HEAD` (what the branch already committed) and, for what it did not, `git status --short`
+  (including untracked files), `git diff --cached` and `git diff`.
 - PRs from that period get the `sem-revisao-cruzada` label. When Claude Code is back, it reviews them with the roles
   swapped. Nothing from that period reaches `main` before that.
 - Make sure `ANTHROPIC_API_KEY` is not set, so the subscription is not swapped for API billing.
