@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Timer Jitsu: an interval workout timer for Android (Kotlin + Jetpack Compose, single `app` module, package
-`dev.timerjitsu`). The workflow below follows `~/projects/personal/ai-docs/boas-praticas-ia.md`.
+`dev.timerjitsu`).
 
 ## Commands
 
@@ -10,26 +10,27 @@ Timer Jitsu: an interval workout timer for Android (Kotlin + Jetpack Compose, si
     ./gradlew :app:assembleDebug       # build and type-check
     ./gradlew :app:bundleRelease       # signed only when keystore.properties exists
 
-Definition of done before a handoff: tests, lint and `assembleDebug` pass, run by the implementer.
+Definition of done before a handoff: tests, lint and `assembleDebug` pass, run by the implementer, and `STATUS.md`
+is updated. Run Gradle as `set -o pipefail; <command> 2>&1 | tail -50`.
 
 ## Structure
 
 - `Engine.kt`: workout logic with no Android dependencies, covered by `EngineTest.kt`. Keep it Android-free.
-- `play-store/`: store listing texts, images and Play Console answers. `docs/`: privacy policy.
+- `play-store/`: store listing texts, images and Play Console answers. `docs/`: privacy policy and agent workflow.
 - `openspec/`: specs and changes. Progress goes in `openspec/changes/*/tasks.md`.
 - `STATUS.md`: current state, at most ~15 lines, updated when an agent stops.
 
 ## Workflow
 
-- Relevant changes start with an OpenSpec change (`proposal.md`, `design.md`, `tasks.md`), reviewed by Codex and
-  approved by Vinícius before code. No implementation (including `openspec-apply-change`) starts before both.
-  Small fixes (typo, one-liner) skip the spec.
-- Work on a `feat/...`, `fix/...` or `chore/...` branch, never on `main`. Open a PR with the handoff in its
-  description: Objetivo, Branch e commit, Arquivos alterados, Decisões, Checagens rodadas, Dúvidas em aberto,
-  Próxima ação.
-- The reviewer is read-only and leaves comments on the PR. Only Vinícius merges.
-- Conventional Commits (`feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`), with the agent in a
-  `Co-Authored-By` trailer.
+Claude Code implements, Codex reviews read-only, Vinícius approves and merges. Details (stages, handoff, review
+rounds, reserve mode, Kanzo): [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
+
+- Relevant changes start with an OpenSpec change, reviewed by Codex and approved by Vinícius before code. No
+  implementation (including `openspec-apply-change`) starts before both. Small fixes (typo, one-liner) skip the spec.
+- Work on a `feat/...`, `fix/...`, `chore/...` or `docs/...` branch created before the first edit, never on `main`.
+  Commit, push and PR need explicit authorization.
+- The handoff goes in the PR description (`.github/pull_request_template.md`). The reviewer is read-only and leaves
+  comments on the PR. Only Vinícius merges; agents never merge, by any means.
 
 ## Conventions
 
