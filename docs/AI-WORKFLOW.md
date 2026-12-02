@@ -40,7 +40,8 @@ The implementer opens the PR and writes the handoff in its description, followin
 - The implementer triggers the Codex review right after opening or updating a PR, and the next round too, without
   waiting to be asked. This does not authorize a merge.
 - Claude Code runs it read-only through the Codex plugin (`codex-companion.mjs adversarial-review`, see
-  `CLAUDE.md`): the change folder for a spec, `--base main --scope branch` for a PR. From the CLI, pass
+  `CLAUDE.md`): the change folder for a spec, `--base origin/main --scope branch` for a PR, after `git fetch`. The
+  local `main` may lag behind and pull already-merged commits into the diff. From the CLI, pass
   `--sandbox read-only`: Codex's default config allows writes.
 - The reviewer starts from the change's spec and opens the code of the flows the diff touches, even when the spec
   does not name them. It does not read all the docs. Ask for explicit focus on the foreground service, permissions
@@ -53,12 +54,15 @@ The implementer opens the PR and writes the handoff in its description, followin
 - The output goes in a PR comment titled "Revisão do Codex, rodada N". No review files in the repository.
 
 ### 5. Approve
-- Only Vinícius merges. `gh` uses his account and GitHub does not let him approve his own PR, so **the merge is the
-  approval**.
-- That rule needs protection on `main`: a ruleset requiring a PR (0 approvals), blocking force-pushes and deletion,
-  with no bypass for admins. Check with `gh api repos/ViniciusRio/timerjitsu/rules/branches/main`, which must list
-  `pull_request`, `non_fast_forward` and `deletion`. If it returns `[]`, nothing stops a bad push or merge: the
-  `deny` list in `.claude/settings.json` is local and can be bypassed, and `AGENTS.md` is only context.
+- Only Vinícius merges. No agent merges, by any means, even when the command is not blocked. GitHub does not let
+  him approve his own PR, so **the merge is the approval**.
+- The `protect-main` ruleset requires a PR (0 approvals) and blocks force-pushes and deletion, with no bypass. Check
+  it with `gh api repos/ViniciusRio/timerjitsu/rules/branches/main`, which must list `pull_request`,
+  `non_fast_forward` and `deletion`.
+- **These protections do not enforce the rule.** The ruleset cannot require an approval, and the agents use
+  credentials that can merge (Vinícius's SSH key and `gh` token). The `deny` list in `.claude/settings.json` (once it
+  is on `main`) is local and covers only some command texts. Only a separate agent account without merge rights
+  would enforce it; until then the rule rests on the agents following it.
 - **A merge does not prove a device test.** For UI, sound, notification or background changes, the test on the A26
   with a release build happens before the merge.
 - **Release:** bump `versionCode`, build the signed bundle, upload to the internal track, test, then promote to
@@ -68,8 +72,10 @@ The implementer opens the PR and writes the handoff in its description, followin
 ### 6. Reserve mode (Claude Code limit)
 - The trigger is **10% of the quota left**. The agent cannot read the quota reliably: it stops when Vinícius says so
   or when Claude Code warns.
-- It stops at a clean point, makes a WIP commit on the branch and writes the handoff.
-- Codex carries on alone from the handoff and `git diff`.
+- It stops at a clean point and writes the handoff. It makes a WIP commit on the branch only if it has commit
+  authorization for it; otherwise the changes stay in the working folder and the handoff says so.
+- Codex then takes the implementer role (the exception stated in `AGENTS.md`) and carries on from the handoff,
+  `git diff origin/main...HEAD` (what the branch already committed) and `git diff` (what it did not).
 - PRs from that period get the `sem-revisao-cruzada` label. When Claude Code is back, it reviews them with the roles
   swapped. Nothing from that period reaches `main` before that.
 - Make sure `ANTHROPIC_API_KEY` is not set, so the subscription is not swapped for API billing.
@@ -121,7 +127,7 @@ agents reach it through the `kanzo` MCP, which finds the project from the Git re
 ## Commits
 
 Conventional Commits (`feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`). The agent is identified by the trailer,
-not the prefix:
+not the prefix. Each commit carries the trailer of the agent that wrote it, for example:
 
 ```
 Co-Authored-By: Claude <noreply@anthropic.com>

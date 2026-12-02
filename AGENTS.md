@@ -31,6 +31,8 @@ rounds, reserve mode, Kanzo): [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
   Commit, push and PR need explicit authorization.
 - The handoff goes in the PR description (`.github/pull_request_template.md`). The reviewer is read-only and leaves
   comments on the PR. Only Vinícius merges; agents never merge, by any means.
+- Exception, reserve mode: when Claude Code runs out of quota, Codex becomes the implementer on that branch. Its PRs
+  get the `sem-revisao-cruzada` label and reach `main` only after Claude Code reviews them with the roles swapped.
 
 ## Conventions
 
