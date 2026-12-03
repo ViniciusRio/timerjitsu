@@ -22,8 +22,8 @@ is updated. Run Gradle as `set -o pipefail; <command> 2>&1 | tail -50`.
 
 ## Workflow
 
-Claude Code implements, Codex reviews read-only, Vinícius approves and merges. Details (stages, handoff, review
-rounds, reserve mode, Kanzo): [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
+Claude Code implements, Codex reviews read-only (up to 5 rounds), AGY runs acceptance QA on the running app,
+Vinícius approves and merges. Details (stages, handoff, review rounds, QA, reserve mode, Kanzo): [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
 
 - Relevant changes start with an OpenSpec change, reviewed by Codex and approved by Vinícius before code. No
   implementation (including `openspec-apply-change`) starts before both. Small fixes (typo, one-liner) skip the spec.
@@ -31,8 +31,9 @@ rounds, reserve mode, Kanzo): [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
   Commit, push and PR need explicit authorization.
 - The handoff goes in the PR description (`.github/pull_request_template.md`). The reviewer is read-only and leaves
   comments on the PR. Only Vinícius merges; agents never merge, by any means.
-- Exception, reserve mode: when Claude Code runs out of quota, Codex becomes the implementer on that branch. Its PRs
-  get the `sem-revisao-cruzada` label and reach `main` only after Claude Code reviews them with the roles swapped.
+- Exception, reserve mode: at 10% of Claude Code's quota, AGY becomes the implementer on that branch and Codex keeps
+  reviewing. Its PRs get the `sem-qa-independente` label and reach `main` only after Claude Code runs the acceptance
+  scenarios.
 
 ## Conventions
 

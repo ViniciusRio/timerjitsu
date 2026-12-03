@@ -1,0 +1,2 @@
+# glob of the file	regex (ERE)	message
+*.kt	MediaPlayer|SoundPool	All sounds are synthesized in Feedback.kt; do not add audio files or players (AGENTS.md).
