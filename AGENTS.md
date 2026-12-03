@@ -27,6 +27,7 @@ Vinícius approves and merges. Details (stages, handoff, review rounds, QA, rese
 
 - Relevant changes start with an OpenSpec change, reviewed by Codex and approved by Vinícius before code. No
   implementation (including `openspec-apply-change`) starts before both. Small fixes (typo, one-liner) skip the spec.
+  Process or docs changes use the plan Vinícius approved, naming the branch, as the spec; Codex reviews it in the PR.
 - Work on a `feat/...`, `fix/...`, `chore/...` or `docs/...` branch created before the first edit, never on `main`.
   Commit, push and PR need explicit authorization.
 - The handoff goes in the PR description (`.github/pull_request_template.md`). The reviewer is read-only and leaves
