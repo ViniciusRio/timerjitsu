@@ -13,7 +13,7 @@ and reviews. Next upload must bump `versionCode` to 2; test it on an internal tr
 **To investigate:** during a running workout the screen wakes ~3 s after `adb shell input keyevent KEYCODE_SLEEP`,
 but not after `KEYCODE_POWER`. It does not look like a real-use problem.
 
-**In review:** PR #6 (agent workflow in `docs/AI-WORKFLOW.md`) and PR #5 (deny list in `.claude/settings.json`).
+**In review:** nothing. Agent workflow on workflow-kit 1.7.1 (PRs #5–#10).
 
 **Blocked:** nothing.
 
