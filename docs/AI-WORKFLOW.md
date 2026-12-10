@@ -86,7 +86,7 @@ Runs after the handoff, **on the same commit Codex reviews**, and may run in par
 
 ### 5. Approve
 - Only Vinícius merges. No agent merges, by any means. `gh` uses his account and GitHub does not allow approving your own PR, so **the merge is the approval**.
-- `main` has a ruleset requiring a PR (0 approvals), no force-push, no deletion, and the `ci` check passing. The kit's `security` workflow (Gitleaks, which blocks, and OSV-Scanner, which only reports) runs on every PR; to require it for merging, add the `secrets` check to the ruleset. Check with `gh api repos/ViniciusRio/timerjitsu/rules/branches/main`. The `deny` rules in `.claude/settings.json` and the hooks are local protections that can be bypassed; instructions in `AGENTS.md` are only context.
+- `main` has a ruleset requiring a PR (0 approvals), no force-push, no deletion, and the `ci` check passing. The kit's `security` workflow runs on every PR: Gitleaks fails the `secrets` check when it finds a secret, and OSV-Scanner only reports in the job summary, including when it examined no dependencies. `secrets` only prevents merging if it is in the ruleset; check before relying on it. Check with `gh api repos/ViniciusRio/timerjitsu/rules/branches/main`. The `deny` rules in `.claude/settings.json` and the hooks are local protections that can be bypassed; instructions in `AGENTS.md` are only context.
 - Planning, tests, QA, on-device review, human approval and documentation closing are separate phases. Record each only after it happens.
 
 ### 6. Reserve mode (Claude Code limit)
